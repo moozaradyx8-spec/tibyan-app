@@ -34,7 +34,74 @@ function applyMediaSession(el, meta = {}) {
   }
 }
 
+const QURAN_CDN = 'https://cdn.islamic.network/quran/audio'
+
+const QURAN_RECITERS = [
+  { id: 'alafasy', name: 'Mishary Alafasy', arabic: 'مشاري العفاسي', edition: 'ar.alafasy', bitrate: 128 },
+  { id: 'sudais', name: 'Abdurrahman As-Sudais', arabic: 'عبدالرحمن السديس', edition: 'ar.abdurrahmaansudais', bitrate: 64 },
+  { id: 'shuraim', name: 'Saud Ash-Shuraim', arabic: 'سعود الشريم', edition: 'ar.saoodshuraym', bitrate: 64 },
+  { id: 'husary', name: 'Mahmoud Khalil Al-Husary', arabic: 'محمود خليل الحصري', edition: 'ar.husary', bitrate: 128 },
+  { id: 'minshawi', name: 'Mohamed Siddiq El-Minshawi', arabic: 'محمد صديق المنشاوي', edition: 'ar.minshawi', bitrate: 128 },
+  { id: 'maher', name: 'Maher Al-Muaiqly', arabic: 'ماهر المعيقلي', edition: 'ar.mahermuaiqly', bitrate: 128 },
+  { id: 'hudhaify', name: 'Ali Al-Hudhaify', arabic: 'علي الحذيفي', edition: 'ar.hudhaify', bitrate: 128 },
+  { id: 'shaatree', name: 'Abu Bakr Ash-Shaatree', arabic: 'أبو بكر الشاطري', edition: 'ar.shaatree', bitrate: 128 },
+  { id: 'ajamy', name: 'Ahmed Al-Ajamy', arabic: 'أحمد العجمي', edition: 'ar.ahmedajamy', bitrate: 128 },
+  { id: 'husary_mujawwad', name: 'Al-Husary (Mujawwad)', arabic: 'الحصري (مجوّد)', edition: 'ar.husarymujawwad', bitrate: 128 },
+]
+
+const QURAN_AYAH_COUNTS = [
+  7, 286, 200, 176, 120, 165, 206, 75, 129, 109, 123, 111, 43, 52, 99, 128, 111, 110, 98, 135,
+  112, 78, 118, 64, 77, 227, 93, 88, 69, 60, 34, 30, 73, 54, 45, 83, 182, 88, 75, 85,
+  54, 53, 89, 59, 37, 35, 38, 29, 18, 45, 60, 49, 62, 55, 78, 96, 29, 22, 24, 13,
+  14, 11, 11, 18, 12, 12, 30, 52, 52, 44, 28, 28, 20, 56, 40, 31, 50, 40, 46, 42,
+  29, 19, 36, 25, 22, 17, 19, 26, 30, 20, 15, 21, 11, 8, 8, 19, 5, 8, 8, 11,
+  11, 8, 3, 9, 5, 4, 7, 3, 6, 3, 5, 4, 5, 6,
+]
+
+const QURAN_GLOBAL_OFFSET = (() => {
+  const out = [0]
+  for (let i = 0; i < QURAN_AYAH_COUNTS.length; i++) out.push(out[i] + QURAN_AYAH_COUNTS[i])
+  return out
+})()
+
+function quranReciter(id) {
+  return QURAN_RECITERS.find((r) => r.id === id) || QURAN_RECITERS[0]
+}
+
+function quranAyahUrl(surah, ayah, reciterId) {
+  const s = Number(surah), a = Number(ayah)
+  if (!Number.isInteger(s) || s < 1 || s > 114) throw new Error(`Quran: surah must be 1-114 (got ${surah})`)
+  const max = QURAN_AYAH_COUNTS[s - 1]
+  if (!Number.isInteger(a) || a < 1 || a > max) throw new Error(`Quran: surah ${s} has ${max} ayahs (got ayah ${ayah})`)
+  const r = quranReciter(reciterId)
+  const global = QURAN_GLOBAL_OFFSET[s - 1] + a
+  return `${QURAN_CDN}/${r.bitrate}/${r.edition}/${global}.mp3`
+}
+
 export const audio = {
+  quran: {
+    reciters() {
+      return QURAN_RECITERS.map((r) => ({ id: r.id, name: r.name, arabic: r.arabic }))
+    },
+    ayahCount(surah) {
+      const s = Number(surah)
+      if (!Number.isInteger(s) || s < 1 || s > 114) throw new Error(`Quran: surah must be 1-114 (got ${surah})`)
+      return QURAN_AYAH_COUNTS[s - 1]
+    },
+    ayah(surah, ayah, opts = {}) {
+      return quranAyahUrl(surah, ayah, opts.reciter)
+    },
+    surah(surah, opts = {}) {
+      const s = Number(surah)
+      if (!Number.isInteger(s) || s < 1 || s > 114) throw new Error(`Quran: surah must be 1-114 (got ${surah})`)
+      const r = quranReciter(opts.reciter)
+      const count = QURAN_AYAH_COUNTS[s - 1]
+      const urls = []
+      for (let a = 1; a <= count; a++) urls.push(quranAyahUrl(s, a, r.id))
+      return { surah: s, reciter: r.id, ayahCount: count, urls }
+    },
+  },
+
   isSupported,
 
   play(urls, options = {}) {
@@ -70,7 +137,6 @@ export const audio = {
       if (ev.data && ev.data.size > 0) chunks.push(ev.data)
     }
 
-    // Optional live browser Web Speech API fallback if backend has no Whisper key
     let speechTranscript = ''
     let recognition = null
     const SpeechRec =
@@ -149,7 +215,6 @@ export const audio = {
                 }
               }
 
-              // Fallback to browser SpeechRecognition if available
               if (speechTranscript.trim()) {
                 resolve({ text: speechTranscript.trim(), blob })
                 return
