@@ -1,0 +1,14 @@
+[
+{"id":"me","createdAt":"2026-11-10T16:06:01.211764+00:00","updatedAt":"2026-11-11T13:17:27.45036+00:00","ownerId":"ff0ff37d-176b-4647-9854-782c57493748","data":{"last":{"ayah":1,"name":"الفاتحة","surah":1},"reciter":"dosari"}},
+{"id":"me","createdAt":"2026-11-10T16:19:31.874552+00:00","updatedAt":"2026-11-10T16:32:32.703504+00:00","ownerId":"9107dd3d-833d-4f63-ae9f-30f755b7af99","data":{"last":{"ayah":1,"name":"المؤمنون","surah":23},"reciter":"maher"}},
+{"id":"me","createdAt":"2026-11-10T16:43:12.963623+00:00","updatedAt":"2026-11-16T08:49:01.13253+00:00","ownerId":"3ffb6de5-9746-45c2-8b66-8d6903a88b58","data":{"last":{"ayah":1,"name":"النور","surah":24},"reciter":"mq-92","readSurahs":[1,114]}},
+{"id":"me","createdAt":"2026-11-10T17:15:35.056019+00:00","updatedAt":"2026-11-10T17:15:35.056019+00:00","ownerId":"39f56edc-db50-4195-9d03-67c785166278","data":{"last":{"ayah":1,"name":"الفاتحة","surah":1}}},
+{"id":"me","createdAt":"2026-11-10T18:23:31.127143+00:00","updatedAt":"2026-11-13T08:56:13.014387+00:00","ownerId":"63e685db-852f-43fb-a3d2-38f74ee4697b","data":{"last":{"ayah":1,"name":"الفاتحة","surah":1},"reciter":"minshawi"}},
+{"id":"me","createdAt":"2026-11-10T18:42:40.101192+00:00","updatedAt":"2026-11-16T08:51:11.331244+00:00","ownerId":"f1295a09-9314-4e65-8401-e8741ade18b1","data":{"last":{"ayah":1,"name":"النور","surah":24}}},
+{"id":"me","createdAt":"2026-11-11T14:45:17.644931+00:00","updatedAt":"2026-11-11T14:45:17.644931+00:00","ownerId":"6bca6b6b-bb0d-4448-add2-bfc42673d49f","data":{"last":{"ayah":1,"name":"الفاتحة","surah":1}}},
+{"id":"me","createdAt":"2026-11-12T14:32:52.366228+00:00","updatedAt":"2026-11-12T14:33:28.252332+00:00","ownerId":"7f08495f-69eb-49a5-bf0d-df4f88c1b416","data":{"last":{"ayah":1,"name":"الفاتحة","surah":1},"readSurahs":[1]}},
+{"id":"me","createdAt":"2026-11-15T18:55:16.021608+00:00","updatedAt":"2026-11-15T19:02:34.604552+00:00","ownerId":"2caacdae-58ed-4697-919e-803671f83358","data":{"last":{"ayah":1,"name":"الفجر","surah":89},"reciter":"husary_mujawwad"}},
+{"id":"me","createdAt":"2026-11-15T19:16:39.734995+00:00","updatedAt":"2026-11-15T19:16:39.734995+00:00","ownerId":"446278fc-107d-4fa8-a66e-a2fa38f39520","data":{"last":{"ayah":1,"name":"الفاتحة","surah":1}}},
+{"id":"me","createdAt":"2026-11-20T10:38:26.204816+00:00","updatedAt":"2026-11-20T10:38:26.204816+00:00","ownerId":"d0cbdc7c-456d-493a-8508-54bfd76acf07","data":{"last":{"ayah":1,"name":"الكهف","surah":18}}},
+{"id":"me","createdAt":"2026-11-21T14:48:53.959299+00:00","updatedAt":"2026-11-21T14:48:53.959299+00:00","ownerId":"59c2263a-fafc-432e-86dd-16418397fc0c","data":{"last":{"ayah":1,"name":"الأنبياء","surah":21}}}
+]
